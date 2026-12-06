@@ -34,7 +34,7 @@
       await dlSupabase.auth.signOut();
       ['isLoggedIn','userName','userEmail'].forEach(k => localStorage.removeItem(k));
       window.location.href = 'index.html';
-    } 
+    }
   };
 
   function syncUser(user) {
