@@ -77,7 +77,13 @@
     .subject-row:hover{border-color:var(--red);background:#fff}
     .subject-name{font-size:0.87rem;font-weight:500;color:var(--ink)}
     .subject-icon{font-size:1rem}
-    .coming-soon{font-size:0.7rem;color:var(--muted);background:var(--surface2);border-radius:6px;padding:2px 8px;border:1px solid var(--border)}
+    .book-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .book-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border-radius:8px;padding:9px 12px;font-size:.75rem;font-weight:600;border:1px solid var(--border);transition:transform .2s,background .2s}
+    .book-action:hover{transform:translateY(-1px)}
+    .book-action.view{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .book-action.download{background:rgba(42,138,74,.09);color:#247443;border-color:rgba(42,138,74,.22)}
+    .book-info{font-size:.73rem;line-height:1.55;color:var(--muted);margin-top:7px}
+    .resource-note{margin-top:18px;padding:13px 15px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-size:.75rem;line-height:1.6;color:var(--muted)}
 
     footer{background:var(--ink);color:rgba(255,255,255,0.45);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;font-size:0.75rem}
     footer strong{color:#fff;font-family:'Cormorant Garamond',serif;font-size:0.9rem}
@@ -129,6 +135,7 @@
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="subjects" id="subjectList"></div>
+    <div class="resource-note">📌 Select <b>View PDF catalogue</b> to open the official NCERT textbook portal. Choose your class, subject and language there, then use <b>Download complete book</b> or download individual chapters. Books remain hosted by NCERT; DL Portal does not re-upload copyrighted textbooks.</div>
   </div>
 </div>
 
@@ -168,10 +175,18 @@
     document.getElementById('modalTitle').textContent=`Class ${cls} — Subjects`;
     const subs=getSubjects(cls);
     const list=document.getElementById('subjectList');
+    const ncertUrl='https://ncert.nic.in/textbook.php?ln=en';
     list.innerHTML=subs.map(s=>`
-      <div class="subject-row" onclick="alert('📖 ${s} materials for Class ${cls} coming soon!')">
-        <span class="subject-name">${ICONS[s]||'📚'} ${s}</span>
-        <span class="coming-soon">View →</span>
+      <div class="subject-row" style="display:block;cursor:default">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span class="subject-name">${ICONS[s]||'📚'} ${s}</span>
+          <span class="coming-soon">Class ${cls}</span>
+        </div>
+        <div class="book-info">NCERT textbook resources for ${s}, Class ${cls}. Select the matching book and language on the official portal.</div>
+        <div class="book-actions">
+          <a class="book-action view" href="${ncertUrl}" target="_blank" rel="noopener noreferrer">📖 View PDF catalogue</a>
+          <a class="book-action download" href="${ncertUrl}" target="_blank" rel="noopener noreferrer">⬇ Download book</a>
+        </div>
       </div>`).join('');
     document.getElementById('overlay').classList.add('open');
     document.body.style.overflow='hidden';
