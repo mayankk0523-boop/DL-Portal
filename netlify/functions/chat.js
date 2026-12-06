@@ -229,7 +229,7 @@ exports.handler = async function (event) {
         error:
           error.message ||
           "Server error while contacting Gemini."
-      })
+      }) 
     };
   }
 };
